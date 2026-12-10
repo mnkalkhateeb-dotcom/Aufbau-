@@ -1,0 +1,35 @@
+/* AUFBAU Designsystem – Tokens. Dark ist Standard, Light vollständig ausgearbeitet. */
+:root {
+  color-scheme: dark;
+  --bg: #090b0d; --bg-2: #0e1114;
+  --s1: #13171a; --s2: #191e22; --s3: #21272c; --s4: #2a3137;
+  --line: rgba(255,255,255,.07); --line-2: rgba(255,255,255,.13);
+  --tx: #f1f4f3; --tx-2: #a3aeb1; --tx-3: #738084;
+  --accent: #2bdba6; --accent-2: #1ebb8c; --accent-ink: #03211a; --accent-soft: rgba(43,219,166,.12); --accent-line: rgba(43,219,166,.38);
+  --good: #2bdba6; --warn: #f0b540; --bad: #f2675d; --info: #6aa8ff; --gold: #f0c24f;
+  --c-protein: #14b88a; --c-carb: #4a8ee8; --c-fat: #cf8f1f; --c-kcal: #e9eeed;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 32px -12px rgba(0,0,0,.6);
+  --glow: 0 0 0 1px var(--accent-line), 0 8px 30px -8px rgba(43,219,166,.35);
+  --r-xs: 8px; --r-sm: 12px; --r: 18px; --r-lg: 26px; --r-pill: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 28px; --sp-7: 40px;
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+  --nav-h: 64px; --top-h: 56px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --muscle-0: #262d33; --heat-1: #14594a; --heat-2: #1d8a6e; --heat-3: #2bdba6;
+  --rec-bad: #e0594f; --rec-mid: #e0a340; --rec-good: #2bc596;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef1f0; --bg-2: #e6eae9;
+  --s1: #ffffff; --s2: #f6f8f7; --s3: #eaeeed; --s4: #dde3e1;
+  --line: rgba(10,25,22,.08); --line-2: rgba(10,25,22,.16);
+  --tx: #0d1514; --tx-2: #4d5b5a; --tx-3: #7b8886;
+  --accent: #0a9f77; --accent-2: #078a67; --accent-ink: #ffffff; --accent-soft: rgba(10,159,119,.1); --accent-line: rgba(10,159,119,.4);
+  --good: #0a9f77; --warn: #b87500; --bad: #d1443b; --info: #2f6fd6; --gold: #b88a00;
+  --c-protein: #0e9f78; --c-carb: #2f74e0; --c-fat: #c27a00; --c-kcal: #0d1514;
+  --shadow: 0 1px 2px rgba(10,25,22,.06), 0 10px 28px -14px rgba(10,25,22,.25);
+  --glow: 0 0 0 1px var(--accent-line), 0 8px 24px -10px rgba(10,159,119,.4);
+  --muscle-0: #dfe5e3; --heat-1: #b9e6d9; --heat-2: #5fc7a6; --heat-3: #0a9f77;
+  --rec-bad: #d1443b; --rec-mid: #d49a1f; --rec-good: #0a9f77;
+}
