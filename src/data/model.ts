@@ -19,11 +19,17 @@ export interface Workout { id: string; date: DateKey; dayId: string; dayName: st
 
 export interface Profile { sex: 'm' | 'w'; age: number; heightCm: number; weightKg: number; activity: number; goal: 'aufbau' | 'halten' | 'definieren'; proteinPerKg: number; fatPct: number }
 export interface CheckItem { id: string; label: string }
+export interface WeighIn { date: DateKey; kg: number; feeling?: 'gut' | 'okay' | 'schwer'; note?: string }
+export interface AdjustEntry { date: DateKey; delta: number; total: number; reason: string }
 export interface AppState {
   version: 1; days: PlanDay[]; workouts: Workout[];
   profile?: Profile;
   checklist?: CheckItem[];
   checks?: Record<DateKey, string[]>;   // erledigte Punkte je Tag
+  weighIns?: WeighIn[];                  // Körpergewicht aus den Check-ins
+  checkinEvery?: 14 | 30;                // Rhythmus in Tagen
+  kcalAdjust?: number;                   // automatische/übernommene Anpassung zum berechneten Bedarf
+  adjustLog?: AdjustEntry[];
 }
 export const defaultProfile = (): Profile => ({ sex: 'm', age: 25, heightCm: 178, weightKg: 75, activity: 1.55, goal: 'aufbau', proteinPerKg: 2, fatPct: 25 });
 export const defaultChecklist = (): CheckItem[] => ['3 Liter Wasser getrunken', 'Kreatin genommen', 'Proteinziel erreicht', 'Kalorienziel erreicht', 'Training erledigt', '7–9 Stunden geschlafen'].map((label, i) => ({ id: 'c' + i, label }));
@@ -63,5 +69,5 @@ export function exerciseHistory(state: AppState, exerciseId: string, opts: { exc
 export function parseBackup(text: string): AppState {
   const raw = JSON.parse(text);
   if (!raw || raw.version !== 1 || !Array.isArray(raw.days) || !Array.isArray(raw.workouts)) throw new Error('Das ist keine AUFBAU-Sicherung.');
-  return { version: 1, days: raw.days, workouts: raw.workouts, profile: raw.profile, checklist: raw.checklist, checks: raw.checks };
+  return { version: 1, days: raw.days, workouts: raw.workouts, profile: raw.profile, checklist: raw.checklist, checks: raw.checks, weighIns: raw.weighIns, checkinEvery: raw.checkinEvery, kcalAdjust: raw.kcalAdjust, adjustLog: raw.adjustLog };
 }

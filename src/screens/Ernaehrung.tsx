@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Calculator, Check, ListChecks, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Calculator, Check, ListChecks, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { CheckinCard } from './Checkin';
+import { resetAdjust } from '../data/actions';
 import { setState, useStore } from '../data/store';
 import { CheckItem, Profile, dateKey, defaultChecklist, defaultProfile, uid } from '../data/model';
 import { ACTIVITY, calculate } from '../lib/calories';
@@ -7,7 +9,7 @@ import { Card, CardTitle, Field, NumField, PageHead, Seg, cx } from '../ui/kit';
 import { fmt } from '../lib/units';
 
 export function Ernaehrung() {
-  return <div className="page"><PageHead eyebrow="Ernährung" title="Bedarf & Checkliste" /><Checklist /><Rechner /></div>;
+  return <div className="page"><PageHead eyebrow="Ernährung" title="Bedarf & Checkliste" /><Checklist /><CheckinCard force /><Rechner /></div>;
 }
 
 function Checklist() {
@@ -32,7 +34,7 @@ function Checklist() {
 }
 
 function Rechner() {
-  const s = useStore(); const p = s.profile ?? defaultProfile(); const r = calculate(p);
+  const s = useStore(); const p = s.profile ?? defaultProfile(); const adj = s.kcalAdjust ?? 0; const r = calculate(p, adj); const lastAdj = s.adjustLog?.[s.adjustLog.length - 1];
   const up = (patch: Partial<Profile>) => setState(st => ({ ...st, profile: { ...(st.profile ?? defaultProfile()), ...patch } }));
   return <Card>
     <CardTitle icon={<Calculator size={15} />}>Kalorien- und Makrorechner</CardTitle>
@@ -45,12 +47,14 @@ function Rechner() {
       </div>
       <span className="tiny muted">Grundumsatz {fmt(r.bmr)} kcal · Gesamtbedarf {fmt(r.tdee)} kcal{p.goal === 'aufbau' ? ' · +300 kcal für Aufbau' : p.goal === 'definieren' ? ' · −500 kcal zum Definieren' : ''}</span>
       {r.warning && <span className="tiny" style={{ color: 'var(--warn)' }}>{r.warning}</span>}
+      {adj !== 0 && <div className="spread"><span className="tiny">Angepasst nach deinen Check-ins: <b>{adj > 0 ? '+' : '−'}{Math.abs(adj)} kcal</b>{lastAdj ? ` (zuletzt ${lastAdj.date.split('-').reverse().join('.')})` : ''}</span><button className="linkbtn" onClick={resetAdjust}><RotateCcw size={14} />Zurücksetzen</button></div>}
     </div>
     <div className="stack">
+      <Field label="Check-in-Rhythmus" hint="So oft fragt dich die App nach deinem Gewicht und passt das Kalorienziel an."><Seg value={s.checkinEvery ?? 14} onChange={v => setState(st => ({ ...st, checkinEvery: v }))} options={[{ v: 14, label: 'Alle 2 Wochen' }, { v: 30, label: 'Monatlich' }]} /></Field>
       <Field label="Ziel"><Seg value={p.goal} onChange={v => up({ goal: v })} options={[{ v: 'aufbau', label: 'Aufbau' }, { v: 'halten', label: 'Halten' }, { v: 'definieren', label: 'Definieren' }]} /></Field>
       <Field label="Geschlecht"><Seg value={p.sex} onChange={v => up({ sex: v })} options={[{ v: 'm', label: 'Männlich' }, { v: 'w', label: 'Weiblich' }]} /></Field>
       <div className="grid2">
-        <NumField small label="Gewicht" unit="kg" value={p.weightKg} step={0.5} decimals={1} min={30} max={250} onChange={v => v && up({ weightKg: v })} />
+        <NumField small label="Gewicht (aus Check-in)" unit="kg" value={p.weightKg} step={0.5} decimals={1} min={30} max={250} onChange={v => v && up({ weightKg: v })} />
         <NumField small label="Größe" unit="cm" value={p.heightCm} min={120} max={230} onChange={v => v && up({ heightCm: v })} />
       </div>
       <NumField small label="Alter" unit="Jahre" value={p.age} min={14} max={99} onChange={v => v && up({ age: v })} />

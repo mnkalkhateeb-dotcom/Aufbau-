@@ -6,6 +6,7 @@ import { findWorkout, setSet, today } from '../data/actions';
 import { forecast, recommend } from '../lib/overload';
 import { Card, Empty, NumField, PageHead, cx } from '../ui/kit';
 import { go, useRoute } from '../hooks/useRoute';
+import { CheckinCard } from './Checkin';
 import { fmtLoad } from '../lib/units';
 
 /** Welcher Plantag ist als Nächstes dran? Der nach dem zuletzt trainierten. */
@@ -36,6 +37,7 @@ function Overview() {
   const lastDone = (dayId: string) => s.workouts.filter(w => w.dayId === dayId && w.exercises.some(e => e.sets.some(x => x.reps))).map(w => w.date).sort().pop();
   return <div className="page">
     <PageHead eyebrow={new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })} title="Dein Plan" />
+    <CheckinCard />
     <div className="grid3">
       <div className="card tight center stat"><div className="v">{s.days.length}</div><div className="l">Trainingstage</div></div>
       <div className="card tight center stat"><div className="v">{exCount}</div><div className="l">Übungen</div></div>

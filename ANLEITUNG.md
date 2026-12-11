@@ -33,6 +33,17 @@ Die App nutzt die **Doppelprogression**:
 - **Checkliste:** Punkte für heute abhaken (z. B. Wasser, Kreatin, Proteinziel). Mit *Bearbeiten* eigene Punkte hinzufügen, umbenennen oder löschen. Jeden Tag startet sie wieder leer.
 - **Kalorien- und Makrorechner:** Gewicht, Größe, Alter, Geschlecht, Aktivität und Ziel (Aufbau +300 kcal, Halten, Definieren −500 kcal) eintragen. Ergebnis: Tageskalorien sowie Gramm Protein, Kohlenhydrate und Fett. Grundlage ist die Mifflin-St.-Jeor-Formel.
 
+## Gewichts-Check-in (alle 2 Wochen oder monatlich)
+- Ist ein Check-in fällig, fragt dich die Hauptseite: **„Wie läuft's? Wie viel wiegst du heute?“** Dazu siehst du, bei welchen Übungen du seit dem letzten Mal stärker geworden bist.
+- Gewicht eintragen (am besten morgens, nüchtern), Gefühl wählen, **Check-in speichern**.
+- Die App vergleicht mit dem vorherigen Check-in (mindestens 7 Tage Abstand) und passt dein **Kalorienziel automatisch** an:
+  - Aufbau: Ziel +0,25 bis +0,5 % Körpergewicht pro Woche
+  - Halten: −0,25 bis +0,25 %
+  - Definieren: −1 bis −0,5 %
+  - Zu langsam oder zu schnell → 100 bis 200 kcal mehr oder weniger, höchstens ±1000 kcal insgesamt. Danach siehst du kurz, warum.
+- Den Rhythmus stellst du im Reiter **Ernährung** beim Rechner ein. Dort kannst du die Anpassung auch **zurücksetzen** oder jederzeit einen Check-in eintragen.
+- Im Reiter **Verlauf** steht oben dein **Körpergewicht** mit Kurve und allen Check-ins.
+
 ## Verlauf
 Pro Übung: Kurve des Arbeitsgewichts, letztes Training, Veränderung seit Beginn, Vorschlag und Prognose. Antippen zeigt alle Trainings; dort kannst du ein falsch eingetragenes Training löschen.
 

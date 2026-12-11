@@ -1,5 +1,6 @@
-import { AppState, PlanDay, PlanExercise, SetLog, Workout, dateKey, uid } from './model';
-import { setState } from './store';
+import { AppState, PlanDay, PlanExercise, SetLog, WeighIn, Workout, dateKey, defaultProfile, uid } from './model';
+import { getState, setState } from './store';
+import { Advice, advise } from '../lib/checkin';
 
 /* ── Plan ── */
 export const addDay = (name: string) => { const d: PlanDay = { id: uid(), name: name.trim() || 'Neuer Tag', exercises: [] }; setState(s => ({ ...s, days: [...s.days, d] })); return d.id; };
@@ -34,3 +35,16 @@ export function setSet(date: string, dayId: string, exId: string, idx: number, p
 }
 export const removeWorkout = (id: string) => setState(s => ({ ...s, workouts: s.workouts.filter(w => w.id !== id) }));
 export const today = () => dateKey();
+
+/* ── Gewichts-Check-in ── */
+/** Speichert den Check-in, übernimmt das Gewicht in den Rechner und passt das Kalorienziel bei Bedarf an. */
+export function saveCheckin(entry: WeighIn): Advice {
+  const s = getState(); const profile = { ...(s.profile ?? defaultProfile()), weightKg: entry.kg };
+  const weighIns = [...(s.weighIns ?? []).filter(w => w.date !== entry.date), entry].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const cur = s.kcalAdjust ?? 0; const adv = advise(profile.goal, weighIns, cur);
+  const total = cur + adv.delta;
+  setState(st => ({ ...st, profile, weighIns, kcalAdjust: total, adjustLog: adv.delta ? [...(st.adjustLog ?? []), { date: entry.date, delta: adv.delta, total, reason: adv.reason }] : st.adjustLog }));
+  return adv;
+}
+export const resetAdjust = () => setState(s => ({ ...s, kcalAdjust: 0, adjustLog: [...(s.adjustLog ?? []), { date: dateKey(), delta: -(s.kcalAdjust ?? 0), total: 0, reason: 'Von Hand auf den berechneten Bedarf zurückgesetzt.' }] }));
+export const removeWeighIn = (date: string) => setState(s => ({ ...s, weighIns: (s.weighIns ?? []).filter(w => w.date !== date) }));
