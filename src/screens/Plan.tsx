@@ -26,6 +26,7 @@ export function Plan() {
         <button className="iconbtn plain" disabled={di === s.days.length - 1} onClick={() => moveDay(d.id, 1)} aria-label="Tag nach unten"><ChevronDown /></button>
         <button className="iconbtn plain" onClick={() => setDelDay(d)} aria-label="Tag löschen"><Trash2 /></button>
       </div>
+      <input className="input" style={{ marginBottom: 8, minHeight: 42, fontSize: 15 }} value={d.focus ?? ''} onChange={e => updateDay(d.id, { focus: e.target.value })} placeholder="Trainingsteil, z. B. Brust & Trizeps" aria-label="Trainingsteil" />
       {d.exercises.map((ex, i) => <div className="exrow" key={ex.id}>
         <button className="grow" style={{ textAlign: 'left' }} onClick={() => setEdit({ dayId: d.id, ex })}>
           <div className="h3">{ex.name || 'Ohne Namen'}</div>
