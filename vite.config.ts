@@ -16,9 +16,9 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
       },
       manifest: {
-        name: 'AUFBAU – Muskelaufbau-Coach',
+        name: 'AUFBAU',
         short_name: 'AUFBAU',
-        description: 'Persönlicher Trainingsplaner, Ernährungstracker und Fortschrittsanalyst.',
+        description: 'Eigener Trainingsplan, Gewichte eintragen, Vorschlag fürs nächste Gewicht.',
         lang: 'de',
         start_url: './',
         scope: './',
