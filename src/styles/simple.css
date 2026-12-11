@@ -16,3 +16,12 @@
 .tabbar.four{grid-template-columns:repeat(4,1fr)}
 .checkbox{width:26px;height:26px;border-radius:8px;border:2px solid var(--line-2);display:grid;place-items:center;flex:none;transition:all .15s}
 .checkbox.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.daynum{width:34px;height:34px;border-radius:11px;background:var(--s3);color:var(--tx-2);display:grid;place-items:center;font-weight:700;flex:none}
+.planday.next{border-color:var(--accent-line)}
+.planday.next .daynum{background:var(--accent);color:var(--accent-ink)}
+.ovlist{display:flex;flex-direction:column}
+.ovrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.ovrow .nm{font-weight:600;font-size:15px}
+.ovrow .goal{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.ovrow .goal b{font-size:16px}
+.up{color:var(--accent);font-weight:650}.down{color:var(--warn);font-weight:650}
