@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { LineChart, Trash2, TrendingUp } from 'lucide-react';
+import { LineChart, Scale, Trash2, TrendingUp } from 'lucide-react';
 import { useStore } from '../data/store';
 import { PlanExercise, exerciseHistory, fmtDate } from '../data/model';
-import { removeWorkout } from '../data/actions';
+import { removeWeighIn, removeWorkout } from '../data/actions';
+import { weeklyRate } from '../lib/checkin';
 import { bestE1RM, forecast, recommend, workingWeight } from '../lib/overload';
-import { Card, Confirm, Empty, PageHead, Sheet } from '../ui/kit';
+import { Card, CardTitle, Confirm, Empty, PageHead, Sheet } from '../ui/kit';
 import { fmtLoad } from '../lib/units';
 
 export function Verlauf() {
@@ -13,6 +14,7 @@ export function Verlauf() {
   const any = s.workouts.length > 0;
   return <div className="page">
     <PageHead eyebrow="Fortschritt" title="Verlauf" />
+    <BodyWeight />
     {!any && <Card><Empty icon={<LineChart />} title="Noch keine Trainings" text="Sobald du Gewichte einträgst, siehst du hier deinen Verlauf und die Prognose je Übung." /></Card>}
     {any && exercises.map(ex => <ExerciseSummary key={ex.id} ex={ex} onOpen={() => setOpen(ex)} />)}
     {open && <HistorySheet ex={open} onClose={() => setOpen(null)} />}
@@ -51,4 +53,20 @@ function HistorySheet({ ex, onClose }: { ex: PlanExercise; onClose: () => void }
     </div>)}</div>
     <Confirm open={!!del} danger title="Training löschen?" text="Das ganze Training an diesem Tag (alle Übungen) wird gelöscht." confirmLabel="Löschen" onConfirm={() => del && removeWorkout(del)} onClose={() => setDel(null)} />
   </Sheet>;
+}
+
+function BodyWeight() {
+  const s = useStore(); const w = s.weighIns ?? []; const [all, setAll] = useState(false); const [del, setDel] = useState<string | null>(null);
+  if (!w.length) return null;
+  const first = w[0], last = w[w.length - 1]; const r = weeklyRate(w);
+  return <Card>
+    <CardTitle icon={<Scale size={15} />}>Körpergewicht</CardTitle>
+    <div className="spread"><b style={{ fontSize: 26 }}>{fmtLoad(last.kg)} kg</b><span className="pill">{w.length} Check-ins</span></div>
+    <Spark values={w.map(x => x.kg)} />
+    {w.length > 1 && <div className="kv"><span>Seit Beginn ({fmtDate(first.date)})</span><b>{last.kg - first.kg >= 0 ? '+' : ''}{fmtLoad(Math.round((last.kg - first.kg) * 10) / 10)} kg</b></div>}
+    {r && <div className="kv"><span>Zuletzt pro Woche</span><b>{r.kgPerWeek >= 0 ? '+' : ''}{fmtLoad(Math.round(r.kgPerWeek * 100) / 100)} kg</b></div>}
+    <button className="linkbtn" onClick={() => setAll(!all)}>{all ? 'Weniger' : 'Alle Check-ins'}</button>
+    {all && <div className="list">{[...w].reverse().map(x => <div className="hist-row" key={x.date}><span className="muted">{fmtDate(x.date)}</span><b className="grow right">{fmtLoad(x.kg)} kg{x.feeling ? ` · ${x.feeling}` : ''}</b><button className="iconbtn plain" onClick={() => setDel(x.date)} aria-label="Check-in löschen"><Trash2 /></button></div>)}</div>}
+    <Confirm open={!!del} danger title="Check-in löschen?" text="Der Eintrag verschwindet aus dem Gewichtsverlauf. Eine schon erfolgte Kalorienanpassung bleibt." confirmLabel="Löschen" onConfirm={() => del && removeWeighIn(del)} onClose={() => setDel(null)} />
+  </Card>;
 }

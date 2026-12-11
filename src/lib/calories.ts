@@ -12,10 +12,10 @@ export const GOAL_DELTA: Record<Profile['goal'], number> = { aufbau: 300, halten
 
 export interface CalcResult { bmr: number; tdee: number; kcal: number; protein: number; fat: number; carbs: number; warning?: string }
 
-export function calculate(p: Profile): CalcResult {
+export function calculate(p: Profile, adjust = 0): CalcResult {
   const bmr = 10 * p.weightKg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'm' ? 5 : -161);
   const tdee = bmr * p.activity;
-  const kcal = Math.max(1200, Math.round((tdee + GOAL_DELTA[p.goal]) / 10) * 10);
+  const kcal = Math.max(1200, Math.round((tdee + GOAL_DELTA[p.goal] + adjust) / 10) * 10);
   const protein = Math.round(p.weightKg * p.proteinPerKg);
   let fat = Math.round((kcal * p.fatPct) / 100 / 9);
   const minFat = Math.round(p.weightKg * 0.6); let warning: string | undefined;
