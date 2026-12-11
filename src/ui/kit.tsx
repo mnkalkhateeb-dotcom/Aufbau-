@@ -50,7 +50,7 @@ export function NumField({ value, onChange, step = 1, min = 0, max = 100000, dec
     </div></div>;
 }
 const round = (n: number, d: number) => { const f = 10 ** d; return Math.round((n + Number.EPSILON) * f) / f; };
-const fmtPlain = (n: number, d: number) => { const s = fmt(n, d).replace(/\./g, ''); return d > 0 ? s : s; };
+const fmtPlain = (n: number, d: number) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: d, useGrouping: false }).format(n);
 export function TextField({ label, value, onChange, placeholder, type = 'text', multiline }: { label?: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; multiline?: boolean }) {
   const id = useId();
   return <div className="field">{label && <label htmlFor={id}>{label}</label>}{multiline ? <textarea id={id} className="textarea" value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)} /> : <input id={id} className="input" type={type} value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)} />}</div>;

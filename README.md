@@ -1,27 +1,25 @@
-# AUFBAU – persönlicher Muskelaufbau-Coach (PWA)
+# AUFBAU – Trainingsplan & Progressive Overload (PWA)
 
-Training planen und protokollieren, Ernährung tracken, Fortschritt auswerten, regelbasiert gecoacht werden – offline, privat, auf dem iPhone installierbar. Komplett deutsch, Dezimalkomma, Dark/Light.
+Schlanke Trainings-App fürs iPhone: **Plan selbst erstellen, Gewichte eintragen, Vorschlag fürs nächste Training.** Offline, ohne Konto, alle Daten bleiben auf dem Gerät.
 
-**Stack:** React 18 · TypeScript (strict) · Vite · IndexedDB (Dexie) · vite-plugin-pwa (Service Worker) · Vitest.
+Live: <https://mnkalkhateeb-dotcom.github.io/Aufbau-/>
+
+**Stack:** React · TypeScript · Vite · vite-plugin-pwa (Service Worker) · Vitest. Daten in `localStorage`.
 
 ```bash
 npm install
 npm run dev        # Entwicklung
-npm test           # 111 automatisierte Tests
+npm test           # Tests
 npm run build      # Typprüfung + Produktions-Build → dist/
-npm run preview    # Build lokal ansehen
 ```
 
-Installation auf dem iPhone, Bedienung und Erklärung der Regeln: **[ANLEITUNG.md](ANLEITUNG.md)**.
-Funktionsumfang, Testergebnisse und bekannte Grenzen: **[docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**.
+Bedienung und Erklärung der Vorschläge: **[ANLEITUNG.md](ANLEITUNG.md)**.
 
 ## Struktur
 ```
-src/data   Typen, Dexie-DB, Seed (FITINN-Plan), Dienste (alle Schreibzugriffe)
-src/lib    reine Logik: Trends, Kalorien-Anpassung, Progression, Periodisierung, Coach, Berichte, Export …
-src/ui     Designsystem-Bausteine, Charts, Anatomie, Geräte-Illustrationen
-src/screens Heute, Training, Session, Ernährung, Fortschritt, Coach, Einstellungen, Onboarding
-tests      Vitest (Logik + Datenebene mit fake-indexeddb)
-scripts    QA-Skripte (Playwright): qa.cjs, qa-demo.cjs, qa-themes.cjs, e2e.cjs, make-icons.cjs
-docs       Screenshots, demo-backup.json (nur Demo/Test, nicht Teil der App)
+src/data     Datenmodell, Speicher, Aktionen (Plan bearbeiten, Sätze eintragen)
+src/lib      overload.ts: Vorschlag (Doppelprogression) und 4-Wochen-Prognose
+src/screens  Training, Plan, Verlauf, Einstellungen (Sicherung)
+src/ui       Bausteine (Karten, Zahlenfelder, Sheets)
+tests        Vitest
 ```
