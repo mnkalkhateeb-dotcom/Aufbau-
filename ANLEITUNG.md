@@ -9,6 +9,7 @@ AUFBAU macht drei Dinge: **Plan erstellen**, **Gewichte eintragen**, **sagen, we
 
 ## 1. Plan erstellen (Reiter „Plan“)
 - Unten einen Namen eintippen (z. B. „Push“, „Pull“, „Beine“ oder „Tag A“) → **+ Tag**.
+- Unter dem Namen kannst du frei eintragen, **welcher Trainingsteil** das ist (z. B. „Brust & Trizeps“ oder „Beine“). Das steht dann auch auf der Hauptseite.
 - Im Tag **Übung hinzufügen**: Aus der **Übungsbibliothek** (über 170 Übungen, filterbar nach Muskelgruppe, durchsuchbar nach Name oder Gerät) auswählen oder **Eigene Übung anlegen**. Danach Anzahl Sätze, Wiederholungsbereich (z. B. 8–12) und die **Gewichtssteigerung** (die kleinste Stufe an deinem Gerät, z. B. 2,5 kg bei der Langhantel, 5 kg am Kabelzug).
 - Mit den Pfeilen sortierst du Tage und Übungen, mit dem Stift bearbeitest du eine Übung.
 

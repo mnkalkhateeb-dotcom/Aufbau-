@@ -11,7 +11,7 @@ export interface PlanExercise {
   group?: string;    // Muskelgruppe aus der Bibliothek
   equip?: string;    // Gerät aus der Bibliothek
 }
-export interface PlanDay { id: string; name: string; exercises: PlanExercise[] }
+export interface PlanDay { id: string; name: string; focus?: string; exercises: PlanExercise[] }  // focus: frei beschreibbar, z. B. „Brust & Trizeps“
 
 export interface SetLog { weight: number | null; reps: number | null }
 export interface ExerciseLog { exerciseId: string; name: string; sets: SetLog[] }

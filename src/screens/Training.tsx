@@ -44,11 +44,12 @@ function Overview() {
     {nextDay && <div className="card hero">
       <div className="eyebrow">{lastDone(nextDay.id) === t ? 'Heute trainiert' : 'Als Nächstes'}</div>
       <div className="spread" style={{ marginTop: 4 }}><h2 className="h1">{nextDay.name}</h2><span className="pill">{nextDay.exercises.length} Übungen</span></div>
+      {nextDay.focus?.trim() && <div className="muted" style={{ marginTop: 2 }}>{nextDay.focus}</div>}
       <button className="btn block lg" style={{ marginTop: 14 }} onClick={() => go('/training/' + nextDay.id)}>{lastDone(nextDay.id) === t ? <><Check />Weiter eintragen</> : <><Play />Training starten</>}</button>
     </div>}
     {s.days.map((d, i) => { const ld = lastDone(d.id); return <Card key={d.id} className={cx('planday', d.id === next && 'next')} onClick={() => go('/training/' + d.id)}>
       <div className="spread" style={{ marginBottom: 6 }}>
-        <div className="row"><span className="daynum">{i + 1}</span><div><h3 className="h2">{d.name}</h3><div className="tiny faint">{ld ? `Zuletzt ${ld === t ? 'heute' : fmtDate(ld)}` : 'Noch nicht trainiert'}</div></div></div>
+        <div className="row"><span className="daynum">{i + 1}</span><div><h3 className="h2">{d.name}</h3>{d.focus?.trim() && <div className="small" style={{ color: 'var(--accent)', fontWeight: 600 }}>{d.focus}</div>}<div className="tiny faint">{ld ? `Zuletzt ${ld === t ? 'heute' : fmtDate(ld)}` : 'Noch nicht trainiert'}</div></div></div>
         <ChevronRight color="var(--tx-3)" />
       </div>
       {d.exercises.length ? <div className="ovlist">{d.exercises.map(ex => { const rec = recommend(ex, exerciseHistory(s, ex.id, { before: t, exclude: findWorkout(s, t, d.id)?.id })); return <div className="ovrow" key={ex.id}>
@@ -67,7 +68,7 @@ function DayLog({ initialDay }: { initialDay: string }) {
 
   return <div className="page">
     <button className="linkbtn" style={{ alignSelf: 'flex-start' }} onClick={() => go('/training')}><ArrowLeft size={17} />Übersicht</button>
-    <PageHead eyebrow={date === today() ? 'Heute' : fmtDate(date)} title={day?.name ?? 'Training'}
+    <PageHead eyebrow={(date === today() ? 'Heute' : fmtDate(date)) + (day?.focus?.trim() ? ` · ${day.focus}` : '')} title={day?.name ?? 'Training'}
       right={<label className="row small muted"><CalendarDays size={18} /><input className="dateinput" type="date" value={date} max={today()} onChange={e => e.target.value && setDate(e.target.value)} aria-label="Datum" /></label>} />
     <div className="chips" role="tablist" aria-label="Trainingstag">{s.days.map(d => <button key={d.id} role="tab" aria-selected={d.id === dayId} className={cx('chip', d.id === dayId && 'on')} onClick={() => { setPicked(d.id); history.replaceState(null, '', '#/training/' + d.id); }}>{d.name}</button>)}</div>
     {day && !day.exercises.length && <Card><Empty icon={<Dumbbell />} title="Keine Übungen" text={`„${day.name}“ hat noch keine Übungen.`} action={<button className="btn" onClick={() => go('/plan')}>Übungen hinzufügen</button>} /></Card>}
