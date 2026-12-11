@@ -12,7 +12,10 @@ AUFBAU macht drei Dinge: **Plan erstellen**, **Gewichte eintragen**, **sagen, we
 - Im Tag **Übung hinzufügen**: Aus der **Übungsbibliothek** (über 170 Übungen, filterbar nach Muskelgruppe, durchsuchbar nach Name oder Gerät) auswählen oder **Eigene Übung anlegen**. Danach Anzahl Sätze, Wiederholungsbereich (z. B. 8–12) und die **Gewichtssteigerung** (die kleinste Stufe an deinem Gerät, z. B. 2,5 kg bei der Langhantel, 5 kg am Kabelzug).
 - Mit den Pfeilen sortierst du Tage und Übungen, mit dem Stift bearbeitest du eine Übung.
 
-## 2. Gewichte eintragen (Reiter „Training“)
+## Hauptseite (Reiter „Training“)
+Sobald du einen Plan hast, zeigt die Hauptseite **„Dein Plan“**: alle Trainingstage mit ihren Übungen, Sätzen und Wiederholungen und dem **Zielgewicht fürs nächste Training** (▲ steigern, ▼ leichter). Der nächste Tag ist grün hervorgehoben. **Training starten** oder einen Tag antippen öffnet das Eintragen.
+
+## 2. Gewichte eintragen
 - Die App wählt automatisch den Tag, der als Nächstes dran ist. Du kannst oben einen anderen Tag antippen oder das Datum ändern (zum Nachtragen).
 - Pro Satz **Gewicht** und **Wiederholungen** eintragen. Ein Satz zählt, sobald beides drinsteht. Es wird sofort gespeichert.
 - **Übernehmen** füllt das vorgeschlagene Gewicht in alle leeren Sätze ein. Die grauen Zahlen in den Feldern sind die Ziel-Wiederholungen.
