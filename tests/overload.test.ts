@@ -59,3 +59,19 @@ describe('forecast', () => {
     expect(f.perWeek).toBe(0); expect(f.weight).toBeLessThanOrEqual(70);
   });
 });
+
+import { calculate } from '../src/lib/calories';
+describe('Kalorienrechner', () => {
+  it('Mifflin-St.-Jeor, Aufbau-Zuschlag und Makros', () => {
+    const r = calculate({ sex: 'm', age: 25, heightCm: 180, weightKg: 75, activity: 1.55, goal: 'aufbau', proteinPerKg: 2, fatPct: 25 });
+    expect(r.bmr).toBe(1755); // 750 + 1125 − 125 + 5
+    expect(r.tdee).toBe(2720);
+    expect(r.kcal).toBe(3020);
+    expect(r.protein).toBe(150); expect(r.fat).toBe(84);
+    expect(r.carbs).toBe(Math.round((3020 - 600 - 756) / 4));
+  });
+  it('Frauen-Formel und Definieren', () => {
+    const r = calculate({ sex: 'w', age: 30, heightCm: 165, weightKg: 60, activity: 1.375, goal: 'definieren', proteinPerKg: 2, fatPct: 30 });
+    expect(r.bmr).toBe(1320); expect(r.kcal).toBe(1320);
+  });
+});

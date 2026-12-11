@@ -8,6 +8,8 @@ export interface PlanExercise {
   repMin: number;    // Wiederholungsbereich unten
   repMax: number;    // Wiederholungsbereich oben
   step: number;      // kleinste Gewichtssteigerung in kg (z. B. 2,5)
+  group?: string;    // Muskelgruppe aus der Bibliothek
+  equip?: string;    // Gerät aus der Bibliothek
 }
 export interface PlanDay { id: string; name: string; exercises: PlanExercise[] }
 
@@ -15,7 +17,16 @@ export interface SetLog { weight: number | null; reps: number | null }
 export interface ExerciseLog { exerciseId: string; name: string; sets: SetLog[] }
 export interface Workout { id: string; date: DateKey; dayId: string; dayName: string; exercises: ExerciseLog[]; updatedAt: number }
 
-export interface AppState { version: 1; days: PlanDay[]; workouts: Workout[] }
+export interface Profile { sex: 'm' | 'w'; age: number; heightCm: number; weightKg: number; activity: number; goal: 'aufbau' | 'halten' | 'definieren'; proteinPerKg: number; fatPct: number }
+export interface CheckItem { id: string; label: string }
+export interface AppState {
+  version: 1; days: PlanDay[]; workouts: Workout[];
+  profile?: Profile;
+  checklist?: CheckItem[];
+  checks?: Record<DateKey, string[]>;   // erledigte Punkte je Tag
+}
+export const defaultProfile = (): Profile => ({ sex: 'm', age: 25, heightCm: 178, weightKg: 75, activity: 1.55, goal: 'aufbau', proteinPerKg: 2, fatPct: 25 });
+export const defaultChecklist = (): CheckItem[] => ['3 Liter Wasser getrunken', 'Kreatin genommen', 'Proteinziel erreicht', 'Kalorienziel erreicht', 'Training erledigt', '7–9 Stunden geschlafen'].map((label, i) => ({ id: 'c' + i, label }));
 
 export const emptyState = (): AppState => ({ version: 1, days: [], workouts: [] });
 
@@ -52,5 +63,5 @@ export function exerciseHistory(state: AppState, exerciseId: string, opts: { exc
 export function parseBackup(text: string): AppState {
   const raw = JSON.parse(text);
   if (!raw || raw.version !== 1 || !Array.isArray(raw.days) || !Array.isArray(raw.workouts)) throw new Error('Das ist keine AUFBAU-Sicherung.');
-  return { version: 1, days: raw.days, workouts: raw.workouts };
+  return { version: 1, days: raw.days, workouts: raw.workouts, profile: raw.profile, checklist: raw.checklist, checks: raw.checks };
 }
